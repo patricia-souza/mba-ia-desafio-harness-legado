@@ -9,8 +9,7 @@
   "scripts": {
     "up": "node scripts/up.mjs",
     "down": "node scripts/down.mjs",
-    "gates": "node scripts/gates.mjs",
-    "gates:rapido": "node scripts/gates.mjs --rapido"
+    "gates": "node scripts/gates.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
