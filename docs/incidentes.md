@@ -58,3 +58,21 @@ saída também precisa ver todos os arquivos envolvidos para quebrar o ciclo.
 `harness/violacoes/G09-c-ciclo-de-tres-arquivos/` cita os três arquivos.
 
 **Commit:** `93a0d4c`
+
+## 4. Documentação nova com comando que não funcionava
+
+**O que aconteceu.** Ao escrever `docs/ambiente.md`, o agente documentou a receita dos testes de
+integração sem rodá-la: `docker compose -p balcao-<id> exec db psql -U balcao -c "CREATE DATABASE …"`.
+Ao testar, as duas partes falhariam: o `<id>` da cópia tem `_`, mas o projeto compose usa `-`
+(`balcao-copia-a-65cda4`), e sem `-d` o `psql` procura um banco `balcao`, que não existe no container
+da cópia (o banco é `balcao_<id>`). Foi o mesmo tipo de erro do `CLAUDE.md` antigo, que citava
+`npm run migrate` e pastas inexistentes.
+
+**Por que importa.** O próximo agente segue o documento ao pé da letra; comando que não roda gasta a
+sessão dele e ensina a desconfiar da documentação.
+
+**Mudança no harness.** Receita reescrita com os nomes que o resumo do `npm run up` mostra (projeto e
+banco), com o `-d` explicado, e testada. O `AGENTS.md` ganhou a regra "rode cada comando que você
+escrever em `AGENTS.md` ou `docs/` antes de commitar".
+
+**Commit:** `27f92f1`
