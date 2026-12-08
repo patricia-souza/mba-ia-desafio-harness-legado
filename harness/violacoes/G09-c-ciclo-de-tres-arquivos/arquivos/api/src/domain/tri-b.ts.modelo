@@ -1,0 +1,3 @@
+import { c } from './tri-c'
+
+export const b = (n: number): number => (n <= 0 ? 0 : c(n - 1))

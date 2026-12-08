@@ -109,10 +109,14 @@ async function dependencias() {
   const violacoes = []
   for (const v of resultado.summary.violations) {
     const id = v.rule.name.split('-')[0]
-    const detalhe = v.cycle?.length
-      ? `ciclo: ${[v.from, ...v.cycle.map((c) => c.name ?? c)].join(' -> ')}`
-      : `importa ${v.to} (${v.rule.name})`
-    violacoes.push({ id, arquivo: v.from, detalhe })
+    if (v.cycle?.length) {
+      // Um ciclo vira uma linha por arquivo dele, para qualquer um dos arquivos aparecer na lista.
+      const arquivos = [v.from, ...v.cycle.map((c) => c.name ?? c)]
+      const detalhe = `ciclo: ${arquivos.join(' -> ')}`
+      for (const arquivo of new Set(arquivos)) violacoes.push({ id, arquivo, detalhe })
+    } else {
+      violacoes.push({ id, arquivo: v.from, detalhe: `importa ${v.to} (${v.rule.name})` })
+    }
   }
   return { violacoes }
 }
