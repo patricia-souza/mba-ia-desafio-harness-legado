@@ -48,3 +48,4 @@ Responda em português. Este arquivo é um índice: o detalhe está nos links.
 ## Aprendizado
 
 - Erros de agentes e a mudança no harness que evita cada um: `docs/incidentes.md`. Errou? Registre lá.
+- Documentação não pode mentir: rode cada comando que você escrever em `AGENTS.md` ou `docs/` antes de commitar.

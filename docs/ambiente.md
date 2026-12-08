@@ -46,7 +46,13 @@ cópias (e com o próprio shell que roda o comando). Ver `docs/incidentes.md`.
 - **`npm run up` falhou no meio:** leia a mensagem e o log citado (`.balcao/logs/*.log`), corrija e rode
   `npm run up` de novo; ele retoma de onde precisar.
 - **Docker parado:** `docker version` precisa responder.
-- **Testes de integração:** `npm run up` já cria a `DATABASE_URL_TEST` em `api/.env`; crie o banco uma vez com
-  `docker compose -p balcao-<id> exec db psql -U balcao -c "CREATE DATABASE balcao_<id>_test"` e rode
-  `cd api && DATABASE_URL=$(grep DATABASE_URL_TEST .env | cut -d= -f2-) npx prisma migrate deploy && npm run test:integration`.
-  O `<id>` aparece no resumo do `npm run up`.
+- **Testes de integração:** `npm run up` já grava a `DATABASE_URL_TEST` em `api/.env`. Pegue no resumo do
+  `npm run up` o projeto (linha `Banco:`, ex.: `balcao-copia-a-65cda4`) e o banco (ex.: `balcao_copia_a_65cda4`),
+  crie o banco de teste uma vez e rode os testes (comandos testados):
+
+  ```bash
+  docker compose -p <projeto> exec -T db psql -U balcao -d <banco> -c "CREATE DATABASE <banco>_test"
+  cd api && DATABASE_URL=$(grep DATABASE_URL_TEST .env | cut -d= -f2-) npx prisma migrate deploy && npm run test:integration
+  ```
+
+  O `-d <banco>` é obrigatório: o container da cópia não tem um banco chamado `balcao`.
