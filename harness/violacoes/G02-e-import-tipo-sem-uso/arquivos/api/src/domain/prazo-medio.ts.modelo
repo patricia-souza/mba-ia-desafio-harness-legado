@@ -1,0 +1,5 @@
+import type { Ticket } from './ticket'
+
+export function prazoMedio(horas: number[]): number {
+  return horas.length === 0 ? 0 : horas.reduce((a, b) => a + b, 0) / horas.length
+}

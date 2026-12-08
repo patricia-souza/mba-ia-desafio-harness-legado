@@ -1,0 +1,9 @@
+import { describe, expect, it } from 'vitest'
+
+throw new Error('falha ao carregar o módulo de teste')
+
+describe('nunca chega aqui', () => {
+  it('passa', () => {
+    expect(true).toBe(true)
+  })
+})

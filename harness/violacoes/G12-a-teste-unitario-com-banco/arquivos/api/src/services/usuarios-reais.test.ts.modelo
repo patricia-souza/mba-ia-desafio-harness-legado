@@ -1,0 +1,8 @@
+import { describe, expect, it } from 'vitest'
+import { userRepository } from '../repositories/user-repository'
+
+describe('usuários', () => {
+  it('tem repositório', () => {
+    expect(userRepository).toBeDefined()
+  })
+})

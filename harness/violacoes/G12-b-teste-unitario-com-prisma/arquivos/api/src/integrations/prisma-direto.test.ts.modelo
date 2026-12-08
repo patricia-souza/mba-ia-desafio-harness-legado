@@ -1,0 +1,8 @@
+import { describe, expect, it } from 'vitest'
+import { PrismaClient } from '@prisma/client'
+
+describe('prisma', () => {
+  it('existe', () => {
+    expect(PrismaClient).toBeDefined()
+  })
+})

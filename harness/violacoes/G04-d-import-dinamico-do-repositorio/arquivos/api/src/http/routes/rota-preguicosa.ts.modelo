@@ -1,0 +1,4 @@
+export async function contarUsuarios(id: string): Promise<boolean> {
+  const { userRepository } = await import('../../repositories/user-repository')
+  return (await userRepository.findById(id)) !== null
+}

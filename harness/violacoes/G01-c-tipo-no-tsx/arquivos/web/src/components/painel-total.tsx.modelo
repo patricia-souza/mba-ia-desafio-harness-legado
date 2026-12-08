@@ -1,0 +1,4 @@
+export default function PainelTotal() {
+  const total: number = 'dez'
+  return <p>{total}</p>
+}
