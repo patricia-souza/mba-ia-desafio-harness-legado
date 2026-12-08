@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getCurrentUser } from '../api/auth'
-import { getStats, Stats } from '../api/stats'
+import { getStats } from '../api/stats'
+import type { Stats } from '../api/stats'
 import { categoryLabels, priorityLabels, statusLabels } from '../utils/format'
 
 function StatsTable({ title, data, labels }: { title: string; data: Record<string, number>; labels: Record<string, string> }) {

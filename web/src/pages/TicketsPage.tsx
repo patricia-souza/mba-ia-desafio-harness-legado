@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getCurrentUser } from '../api/auth'
-import { listTickets, TicketPage } from '../api/tickets'
+import { listTickets } from '../api/tickets'
+import type { TicketPage } from '../api/tickets'
 import StatusBadge from '../components/StatusBadge'
 import { formatDate } from '../utils/format'
 

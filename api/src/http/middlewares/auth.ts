@@ -1,10 +1,21 @@
-import { NextFunction, Request, Response } from 'express'
+import type { NextFunction, Request, Response } from 'express'
 import jwt from 'jsonwebtoken'
+import { httpConfig } from '../../config/http'
+import { AppError } from '../../domain/errors'
+import type { CurrentUser, Role } from '../../domain/ticket'
 
-const secret = process.env.JWT_SECRET || 'dev-secret'
+// Usuário autenticado de cada requisição, guardado pelo requireAuth.
+const authenticated = new WeakMap<Request, CurrentUser>()
+
+// Usuário autenticado pelo requireAuth. Só vale em rota protegida por ele.
+export function currentUser(req: Request): CurrentUser {
+  const user = authenticated.get(req)
+  if (!user) throw new AppError(401, 'unauthorized', 'Token ausente')
+  return user
+}
 
 export function signToken(user: { id: string; role: string }) {
-  return jwt.sign({ sub: user.id, role: user.role }, secret, { expiresIn: '8h' })
+  return jwt.sign({ sub: user.id, role: user.role }, httpConfig.jwtSecret, { expiresIn: '8h' })
 }
 
 export function requireAuth(req: Request, res: Response, next: NextFunction) {
@@ -13,17 +24,18 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
     return res.status(401).json({ error: 'unauthorized', message: 'Token ausente' })
   }
   try {
-    const payload: any = jwt.verify(header.slice(7), secret)
-    ;(req as any).user = { id: payload.sub, role: payload.role }
+    const payload = jwt.verify(header.slice(7), httpConfig.jwtSecret)
+    const claims: jwt.JwtPayload = typeof payload === 'string' ? {} : payload
+    authenticated.set(req, { id: claims.sub as string, role: claims.role as Role })
     next()
-  } catch (err) {
+  } catch {
     return res.status(401).json({ error: 'unauthorized', message: 'Token inválido' })
   }
 }
 
 export function requireRole(...roles: string[]) {
   return (req: Request, res: Response, next: NextFunction) => {
-    const user = (req as any).user
+    const user = authenticated.get(req)
     if (!user || !roles.includes(user.role)) {
       return res.status(403).json({ error: 'forbidden', message: 'Sem permissão' })
     }
